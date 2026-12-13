@@ -7,7 +7,7 @@ function escapePdfText(text: string): string {
 
 /**
  * Generates a valid, standards-compliant single-page PDF Data URL representing
- * a Jasuja Group Rent Agreement so seeded agreements can be previewed and downloaded.
+ * a BluePeak Realty Rent Agreement so seeded agreements can be previewed and downloaded.
  */
 export function buildSampleAgreementPdfDataUrl(params: {
   agreementId: string;
@@ -20,9 +20,9 @@ export function buildSampleAgreementPdfDataUrl(params: {
   endDate: string;
 }): string {
   const lines = [
-    'JASUJA GROUP - REGISTERED LEAVE & LICENSE / RENT AGREEMENT',
+    'BLUEPEAK REALTY - REGISTERED LEAVE & LICENSE / RENT AGREEMENT',
     `Agreement Reference: ${params.agreementId}`,
-    `Owner / Landlord: Vijay Jasuja (Jasuja Group, Pune)`,
+    `Owner / Landlord: Siddharth More (BluePeak Realty, Pune)`,
     `Property: ${params.propertyName} - ${params.unitLabel}`,
     `Tenant / Lessee: ${params.occupantName}`,
     `Lease Period: ${params.startDate} to ${params.endDate}`,
@@ -85,7 +85,7 @@ export function buildSampleReceiptImageUrl(params: {
     <rect x="16" y="16" width="488" height="308" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
     <rect x="16" y="16" width="488" height="62" rx="12" fill="#062B20"/>
     <text x="38" y="46" fill="#ECFDF5" font-family="sans-serif" font-size="16" font-weight="700">PAYMENT TRANSFER RECEIPT</text>
-    <text x="38" y="65" fill="#A7F3D0" font-family="sans-serif" font-size="11">${esc(params.mode)} · Jasuja Group Accounts</text>
+    <text x="38" y="65" fill="#A7F3D0" font-family="sans-serif" font-size="11">${esc(params.mode)} · BluePeak Realty Accounts</text>
     <text x="480" y="52" text-anchor="end" fill="#34D399" font-family="sans-serif" font-size="13" font-weight="700">PAID</text>
     <text x="38" y="114" fill="#64748B" font-family="sans-serif" font-size="11">AMOUNT TRANSFERRED</text>
     <text x="38" y="144" fill="#0F172A" font-family="monospace" font-size="26" font-weight="700">INR ${esc(params.amount.toLocaleString('en-IN'))}</text>

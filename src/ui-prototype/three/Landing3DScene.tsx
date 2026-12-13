@@ -316,7 +316,7 @@ export function Landing3DScene({
     <div
       ref={mountRef}
       className={`w-full h-full ${className}`}
-      aria-label="Scroll-driven 3D Jasuja Group architectural campus showcase"
+      aria-label="Scroll-driven 3D BluePeak Realty architectural campus showcase"
       role="img"
     />
   );

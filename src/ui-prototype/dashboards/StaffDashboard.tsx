@@ -130,7 +130,7 @@ export function StaffDashboard({ staffUser, onOpenService, onToast }: StaffDashb
           (r) => r.propertyId === prop.id && r.status !== 'Resolved'
         ).length;
         return {
-          name: prop.name.replace('Jasuja ', ''),
+          name: prop.name.replace('BluePeak ', ''),
           guards,
           cleaningTasks,
           activeTicketsAndVisitors: activeVisitors + openReqs,

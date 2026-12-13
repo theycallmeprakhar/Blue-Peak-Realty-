@@ -632,7 +632,7 @@ export function AppShell({
                 {accountMenuOpen && (
                   <div
                     role="menu"
-                    aria-label="Switch active Jasuja Group account"
+                    aria-label="Switch active BluePeak Realty account"
                     className="absolute right-0 mt-2 w-72 sm:w-80 rounded-[18px] bg-white/95 backdrop-blur-2xl border border-white/90 ring-1 ring-slate-900/[0.07] shadow-[0_18px_44px_-12px_rgba(15,23,42,0.20)] overflow-hidden z-40"
                   >
                     <div className="px-4 py-3 border-b border-slate-200/70 bg-[#F8FAFF]/80">

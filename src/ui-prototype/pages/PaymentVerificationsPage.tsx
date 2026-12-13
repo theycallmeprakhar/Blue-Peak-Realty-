@@ -148,7 +148,7 @@ export function PaymentVerificationsPage({
           <p className="text-sm text-[#475569] mt-1">
             Inspect tenant &amp; shopkeeper receipt uploads and UTR references before marking
             electricity, property tax, or rent records Paid.
-            {isSuperAdmin && ' As Super Admin, Vijay Jasuja can also override prior decisions.'}
+            {isSuperAdmin && ' As Super Admin, Siddharth More can also override prior decisions.'}
           </p>
         </div>
       </div>

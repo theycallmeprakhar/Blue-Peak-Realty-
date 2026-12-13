@@ -9,23 +9,23 @@ export const PROPERTY_MEDIA: Record<
 > = {
   sahyadri: {
     src: sahyadriImg,
-    alt: 'Jasuja Crest residential building with travertine podium, teak louvers, and glass balconies',
-    caption: 'Jasuja Crest · Prabhat Road, Pune',
+    alt: 'BluePeak Crest residential building with travertine podium, teak louvers, and glass balconies',
+    caption: 'BluePeak Crest · Prabhat Road, Pune',
   },
   kothrud: {
     src: kothrudImg,
-    alt: 'Jasuja Plaza mixed-use tower with ground-level retail arcade and upper residences',
-    caption: 'Jasuja Plaza · Paud Road, Pune',
+    alt: 'BluePeak Plaza mixed-use tower with ground-level retail arcade and upper residences',
+    caption: 'BluePeak Plaza · Paud Road, Pune',
   },
   baner: {
     src: banerImg,
-    alt: 'Jasuja Courtyard commercial & workspace complex with landscaped terrace decks',
-    caption: 'Jasuja Courtyard · Baner-Balewadi Link, Pune',
+    alt: 'BluePeak Courtyard commercial & workspace complex with landscaped terrace decks',
+    caption: 'BluePeak Courtyard · Baner-Balewadi Link, Pune',
   },
   interior: {
     src: interiorImg,
     alt: 'Sunlit modern apartment living room with balcony doors and travertine flooring',
-    caption: 'Jasuja Group · Interior Preview',
+    caption: 'BluePeak Realty · Interior Preview',
   },
 };
 

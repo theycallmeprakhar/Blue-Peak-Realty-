@@ -291,7 +291,7 @@ export function SupportTicketsPage({
             {isTenant
               ? 'Ask questions about billing, agreements, parking, or unit facilities and receive direct replies from your property manager.'
               : isBuilder
-                ? 'Monitor tenant and shopkeeper queries across all Jasuja Group properties and step in whenever executive assistance is needed.'
+                ? 'Monitor tenant and shopkeeper queries across all BluePeak Realty properties and step in whenever executive assistance is needed.'
                 : 'Respond directly to tenant and shopkeeper questions for properties assigned under your management.'}
           </p>
         </div>
@@ -601,7 +601,7 @@ export function SupportTicketsPage({
                   const isOwnMessage = msg.senderUserId === activeUser.id;
                   const roleLabel =
                     msg.senderRole === 'builder'
-                      ? 'Vijay Jasuja · Super Admin'
+                      ? 'Siddharth More · Super Admin'
                       : msg.senderRole === 'manager'
                         ? 'Property Manager'
                         : selectedTicket.occupantType === 'shopkeeper'

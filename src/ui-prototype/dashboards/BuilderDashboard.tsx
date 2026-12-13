@@ -296,7 +296,7 @@ export function BuilderDashboard({
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
             <span className="font-semibold text-[#047857]">{BRAND.name}</span>
             <span aria-hidden="true">·</span>
-            <span className="font-medium text-[#0F172A]">Vijay Jasuja</span>
+            <span className="font-medium text-[#0F172A]">Siddharth More</span>
             <span aria-hidden="true">·</span>
             <span>Builder — Super Admin (Owner)</span>
           </div>
@@ -945,7 +945,7 @@ export function BuilderDashboard({
         onClose={() => setPdfModalOpen(false)}
         reportTitle={`${BRAND.name} — CEO Executive Portfolio Report`}
         reportSubtitle={`Consolidated ${timeframe}-Month Financial Cashflow, Property Utilization & Service Compliance Summary`}
-        preparedFor="Vijay Jasuja"
+        preparedFor="Siddharth More"
         roleTitle="Builder — Super Admin (Owner)"
         scopeLabel={`All ${metrics.totalProperties} Registered Properties & ${metrics.totalLandAssets} Land Assets`}
         kpis={[

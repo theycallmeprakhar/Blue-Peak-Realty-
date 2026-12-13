@@ -272,7 +272,7 @@ export function TenantDashboard({ tenantUser, onNavigate, onToast }: TenantDashb
           <p className="text-sm text-[#475569]">
             {property?.address} · Managed by{' '}
             <span className="font-medium text-[#0F172A]">
-              {propertyManager ? propertyManager.name : 'Jasuja Group Desk'}
+              {propertyManager ? propertyManager.name : 'BluePeak Realty Desk'}
             </span>
           </p>
         </div>

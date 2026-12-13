@@ -196,7 +196,7 @@ export function PaymentProofModal({
           <div className="rounded-[12px] bg-[#F0FDF4] border border-[#BBF7D0] px-3.5 py-2.5 flex items-start gap-2.5 text-xs text-[#166534]">
             <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-[#047857]" aria-hidden="true" />
             <p className="leading-relaxed">
-              Transfer directly to Jasuja Group accounts via UPI, NEFT/IMPS, Bank Transfer, or
+              Transfer directly to BluePeak Realty accounts via UPI, NEFT/IMPS, Bank Transfer, or
               Cheque, then upload your payment receipt image and UTR/Transaction ID below. Your
               Property Manager will verify and mark the bill paid.
             </p>
