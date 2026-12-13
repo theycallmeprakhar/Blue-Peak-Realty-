@@ -322,7 +322,7 @@ export function PropertiesPage({
                 label="Property Name *"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                placeholder="e.g. Jasuja Heights"
+                placeholder="e.g. BluePeak Heights"
                 required
               />
               <Select
@@ -625,7 +625,7 @@ export function PropertiesPage({
           <p className="text-sm text-[#64748B] max-w-md mx-auto">
             {scopedProperties.length === 0
               ? isBuilder
-                ? 'Register your first property under Jasuja Group to start managing floors, flats, shops, and services.'
+                ? 'Register your first property under BluePeak Realty to start managing floors, flats, shops, and services.'
                 : 'Ask the Builder (Super Admin) to assign one or more properties from Property Manager Management.'
               : 'Try clearing your search query or switching the property type filter.'}
           </p>

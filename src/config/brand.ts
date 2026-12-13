@@ -1,12 +1,12 @@
 export const BRAND = {
-  organizationId: 'ORG-JG-001',
-  name: 'Jasuja Group',
-  shortName: 'Jasuja',
+  organizationId: 'ORG-BP-001',
+  name: 'BluePeak Realty',
+  shortName: 'BluePeak',
   city: 'Pune, India',
   timezone: 'Asia/Kolkata',
   tagline: 'Property, Land & Asset Management Platform',
   areaUnit: 'sq. ft.',
-  showroomNotice: 'Jasuja Group · Centralized Frontend Prototype',
-  superAdminName: 'Vijay Jasuja',
+  showroomNotice: 'BluePeak Realty · Centralized Frontend Prototype',
+  superAdminName: 'Siddharth More',
   superAdminEmail: 'simgaoptimaind@gmail.com',
 } as const;

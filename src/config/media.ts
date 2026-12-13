@@ -63,7 +63,6 @@ export function serializePropertyImages(images: string[]): string | null {
 function resolveSingleImage(value: string): string {
   if (
     value.startsWith('data:image/') ||
-    value.startsWith('/api/') ||
     value.startsWith('http://') ||
     value.startsWith('https://')
   ) {

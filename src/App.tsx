@@ -6,9 +6,7 @@
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { BRAND } from './config/brand';
 import { CompliancePageSlug } from './config/compliancePages';
-import { ServiceModuleKey, UserRecord, WorkspaceScreen } from './mock/types';
-import { authClient } from './services/authClient';
-import { actorToUser, getPortfolio, type PortfolioResponse } from './services/backendApi';
+import { ServiceModuleKey, WorkspaceScreen } from './mock/types';
 import { JasujaStoreProvider, useJasujaStore } from './state/JasujaStore';
 import { LoginView } from './ui-prototype/auth/LoginView';
 import { LandingView } from './ui-prototype/landing/LandingView';
@@ -151,13 +149,12 @@ const SERVICE_LABELS: Record<ServiceModuleKey, string> = {
 };
 
 function JasujaAppShell() {
-  const { users, properties, floors, services, viewedTicketIds, hydratePortfolio, getAssignedPropertyIdsForManager } = useJasujaStore();
+  const { users, properties, floors, services, viewedTicketIds, getAssignedPropertyIdsForManager } = useJasujaStore();
 
   const initialLocation = useMemo(() => parseLocation(), []);
   const [route, setRoute] = useState<AppRoute>(initialLocation.route);
   const [activeLegalSlug, setActiveLegalSlug] = useState<CompliancePageSlug>(initialLocation.legalSlug);
   const [activeUserId, setActiveUserId] = useState<string>(users[0].id);
-  const [authenticatedUser, setAuthenticatedUser] = useState<UserRecord | null>(null);
   const [screen, setScreen] = useState<WorkspaceScreen>(initialLocation.screen);
   const [activePropertyId, setActivePropertyId] = useState<string | null>(initialLocation.propertyId);
   const [activeFloorId, setActiveFloorId] = useState<string | null>(initialLocation.floorId);
@@ -192,8 +189,8 @@ function JasujaAppShell() {
   }, [applyLocation]);
 
   const activeUser = useMemo(
-    () => authenticatedUser ?? users.find((u) => u.id === activeUserId) ?? users[0],
-    [authenticatedUser, users, activeUserId]
+    () => users.find((u) => u.id === activeUserId) ?? users[0],
+    [users, activeUserId]
   );
 
   const visiblePropertyIds = useMemo(() => {
@@ -340,45 +337,6 @@ function JasujaAppShell() {
     [users, getAssignedPropertyIdsForManager, applyLocation]
   );
 
-  const handleAuthenticated = useCallback((user: UserRecord, portfolio: PortfolioResponse) => {
-    hydratePortfolio(portfolio);
-    setAuthenticatedUser(user);
-    setActiveUserId(user.id);
-    setPropertyFilter('all');
-    const requested = parseLocation();
-    applyLocation(
-      requested.route === 'workspace'
-        ? requested
-        : { route: 'workspace', screen: 'dashboard', legalSlug: 'dpdp-act', propertyId: null, floorId: null },
-      'replace',
-    );
-  }, [hydratePortfolio, applyLocation]);
-
-  useEffect(() => {
-    let cancelled = false;
-    void authClient.getSession().then(async (session) => {
-      if (cancelled) return;
-      if (!session.data?.user) {
-        if (parseLocation().route === 'workspace') {
-          applyLocation({ route: 'login', screen: 'dashboard', legalSlug: 'dpdp-act', propertyId: null, floorId: null }, 'replace');
-        }
-        return;
-      }
-      try {
-        const portfolio = await getPortfolio();
-        if (!cancelled) {
-          handleAuthenticated(actorToUser(portfolio.actor, {
-            name: session.data.user.name,
-            email: session.data.user.email,
-          }, portfolio), portfolio);
-        }
-      } catch {
-        // A valid auth session without an organization remains on the public entry flow.
-      }
-    });
-    return () => { cancelled = true; };
-  }, [handleAuthenticated, applyLocation]);
-
   const handleNavigate = useCallback(
     (nextScreen: WorkspaceScreen) => {
       if (activeUser.role !== 'builder' && BUILDER_ONLY_SCREENS.includes(nextScreen)) {
@@ -521,7 +479,7 @@ function JasujaAppShell() {
       {route === 'landing' && (
         <LandingView
           onGoLogin={() => applyLocation({ route: 'login', screen: 'dashboard', legalSlug: 'dpdp-act', propertyId: null, floorId: null })}
-          onQuickEnterBuilder={() => applyLocation({ route: 'login', screen: 'dashboard', legalSlug: 'dpdp-act', propertyId: null, floorId: null })}
+          onQuickEnterBuilder={() => handleSelectUser(users[0].id)}
           onOpenLegalPage={handleOpenLegalPage}
         />
       )}
@@ -540,7 +498,8 @@ function JasujaAppShell() {
 
       {route === 'login' && (
         <LoginView
-          onAuthenticated={handleAuthenticated}
+          demoUsers={users}
+          onQuickRoleSignIn={handleSelectUser}
           onBackLanding={() => applyLocation({ route: 'landing', screen: 'dashboard', legalSlug: 'dpdp-act', propertyId: null, floorId: null })}
         />
       )}
@@ -548,7 +507,7 @@ function JasujaAppShell() {
       {route === 'workspace' && (
         <AppShell
           activeUser={activeUser}
-          availableUsers={authenticatedUser ? [authenticatedUser] : users}
+          availableUsers={users}
           activeScreen={screen}
           breadcrumbs={breadcrumbs}
           pendingProofsCount={scopedPendingProofsCount}
@@ -557,8 +516,6 @@ function JasujaAppShell() {
           onOpenProperty={handleOpenProperty}
           onSwitchUser={handleSelectUser}
           onSignOut={() => {
-            void authClient.signOut();
-            setAuthenticatedUser(null);
             applyLocation({ route: 'login', screen: 'dashboard', legalSlug: 'dpdp-act', propertyId: null, floorId: null }, 'replace');
           }}
         >

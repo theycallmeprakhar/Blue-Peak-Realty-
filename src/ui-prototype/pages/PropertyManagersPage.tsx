@@ -274,7 +274,7 @@ export function PropertyManagersPage({ onOpenProperty, onToast }: PropertyManage
                 type="email"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                placeholder="manager@jasujagroup.example"
+                placeholder="manager@bluepeakrealty.example"
                 required
                 disabled={Boolean(editingManager)}
               />

@@ -253,7 +253,7 @@ export function PaymentVerificationsPage({
                   label="Beneficiary / Account Holder Name"
                   value={settingsDraft.beneficiaryName}
                   onChange={(e) => setSettingsDraft({ ...settingsDraft, beneficiaryName: e.target.value })}
-                  placeholder="e.g. Jasuja Group"
+                  placeholder="e.g. BluePeak Realty"
                 />
                 <Input
                   label="Bank Name"
@@ -277,7 +277,7 @@ export function PaymentVerificationsPage({
                   label="UPI ID"
                   value={settingsDraft.upiId}
                   onChange={(e) => setSettingsDraft({ ...settingsDraft, upiId: e.target.value })}
-                  placeholder="e.g. jasujagroup@okhdfcbank"
+                  placeholder="e.g. bluepeakrealty@okhdfcbank"
                 />
                 <Input
                   label="Payment Instructions (Optional)"

@@ -15,8 +15,8 @@ import {
 } from './types';
 
 export const JASUJA_ORGANIZATION: Organization = {
-  id: 'ORG-JG-001',
-  name: 'Jasuja Group',
+  id: 'ORG-BP-001',
+  name: 'BluePeak Realty',
   city: 'Pune, India',
   timezone: 'Asia/Kolkata',
   defaultAreaUnit: 'sq. ft.',
@@ -25,17 +25,17 @@ export const JASUJA_ORGANIZATION: Organization = {
 export const INITIAL_PROPERTY_MANAGERS: PropertyManagerRecord[] = [
   {
     id: 'MGR-001',
-    organizationId: 'ORG-JG-001',
-    name: 'Sujit Kumbhar',
-    email: 'jasujagroup@gmail.com',
+    organizationId: 'ORG-BP-001',
+    name: 'Prashant Kulkarni',
+    email: 'bluepeakrealty@gmail.com',
     contactNumber: '+91 98220 41201',
     createdAt: '2025-04-12',
   },
   {
     id: 'MGR-002',
-    organizationId: 'ORG-JG-001',
-    name: 'Kunal Pawar',
-    email: 'jasujagroupacc1@gmail.com',
+    organizationId: 'ORG-BP-001',
+    name: 'Rohan Shinde',
+    email: 'bluepeakrealtyacc1@gmail.com',
     contactNumber: '+91 98220 41202',
     createdAt: '2025-06-18',
   },
@@ -43,10 +43,10 @@ export const INITIAL_PROPERTY_MANAGERS: PropertyManagerRecord[] = [
 
 export const BUILDER_SUPER_ADMIN_USER: UserRecord = {
   id: 'USR-BLD-001',
-  organizationId: 'ORG-JG-001',
+  organizationId: 'ORG-BP-001',
   role: 'builder',
   roleTitle: 'Builder — Super Admin',
-  displayName: 'Vijay Jasuja',
+  displayName: 'Siddharth More',
   email: 'simgaoptimaind@gmail.com',
   contactNumber: '+91 98220 10001',
 };
@@ -54,10 +54,10 @@ export const BUILDER_SUPER_ADMIN_USER: UserRecord = {
 export const INITIAL_OCCUPANTS: OccupantRecord[] = [
   {
     id: 'OCC-001',
-    organizationId: 'ORG-JG-001',
+    organizationId: 'ORG-BP-001',
     occupantType: 'tenant',
     displayName: 'A. Gokhale Family',
-    email: 'gokhale.flat101@jasujagroup.example',
+    email: 'gokhale.flat101@bluepeakrealty.example',
     contactNumber: '+91 98231 55101',
     propertyId: 'PROP-001',
     subPropertyId: 'FLAT-001',
@@ -66,10 +66,10 @@ export const INITIAL_OCCUPANTS: OccupantRecord[] = [
   },
   {
     id: 'OCC-002',
-    organizationId: 'ORG-JG-001',
+    organizationId: 'ORG-BP-001',
     occupantType: 'shopkeeper',
     displayName: 'Deccan Wellness Pharmacy',
-    email: 'accounts.deccanwellness@jasujagroup.example',
+    email: 'accounts.deccanwellness@bluepeakrealty.example',
     contactNumber: '+91 98231 55201',
     propertyId: 'PROP-002',
     subPropertyId: 'SHOP-001',
@@ -78,10 +78,10 @@ export const INITIAL_OCCUPANTS: OccupantRecord[] = [
   },
   {
     id: 'OCC-003',
-    organizationId: 'ORG-JG-001',
+    organizationId: 'ORG-BP-001',
     occupantType: 'tenant',
     displayName: 'M. Patwardhan',
-    email: 'm.patwardhan@jasujagroup.example',
+    email: 'm.patwardhan@bluepeakrealty.example',
     contactNumber: '+91 98231 55103',
     propertyId: 'PROP-001',
     subPropertyId: 'FLAT-003',
@@ -90,10 +90,10 @@ export const INITIAL_OCCUPANTS: OccupantRecord[] = [
   },
   {
     id: 'OCC-004',
-    organizationId: 'ORG-JG-001',
+    organizationId: 'ORG-BP-001',
     occupantType: 'shopkeeper',
     displayName: 'Kaveri Opticals & Studio',
-    email: 'billing.kaveriopticals@jasujagroup.example',
+    email: 'billing.kaveriopticals@bluepeakrealty.example',
     contactNumber: '+91 98231 55304',
     propertyId: 'PROP-003',
     subPropertyId: 'SHOP-004',
@@ -105,22 +105,22 @@ export const INITIAL_OCCUPANTS: OccupantRecord[] = [
 export const STAFF_USERS: UserRecord[] = [
   {
     id: 'USR-STF-001',
-    organizationId: 'ORG-JG-001',
+    organizationId: 'ORG-BP-001',
     role: 'staff',
     roleTitle: 'Operations Staff — Facility & Security',
     displayName: 'Mahesh Pawar',
-    email: 'mahesh.pawar@jasujagroup.example',
+    email: 'mahesh.pawar@bluepeakrealty.example',
     contactNumber: '+91 98224 77801',
     staffPropertyIds: ['PROP-001', 'PROP-002', 'PROP-003'],
     staffDepartment: 'Housekeeping & Facility',
   },
   {
     id: 'USR-STF-002',
-    organizationId: 'ORG-JG-001',
+    organizationId: 'ORG-BP-001',
     role: 'staff',
     roleTitle: 'Operations Staff — Facility & Security',
     displayName: 'Suresh Bhosale',
-    email: 'suresh.bhosale@jasujagroup.example',
+    email: 'suresh.bhosale@bluepeakrealty.example',
     contactNumber: '+91 98224 77802',
     staffPropertyIds: ['PROP-001', 'PROP-002'],
     staffDepartment: 'Security Operations',
@@ -130,7 +130,7 @@ export const STAFF_USERS: UserRecord[] = [
 export const INITIAL_LAND_ASSETS: LandAssetRecord[] = [
   {
     id: 'LAND-001',
-    organizationId: 'ORG-JG-001',
+    organizationId: 'ORG-BP-001',
     name: 'Prabhat Road Corner Parcel',
     location: 'Lane 7, Prabhat Road, Deccan Gymkhana, Pune',
     surveyOrPlotNumber: 'CTS-142 / Plot 18A',
@@ -140,7 +140,7 @@ export const INITIAL_LAND_ASSETS: LandAssetRecord[] = [
   },
   {
     id: 'LAND-002',
-    organizationId: 'ORG-JG-001',
+    organizationId: 'ORG-BP-001',
     name: 'Paud Road High-Street Plot',
     location: 'Near MIT College Road, Kothrud, Pune',
     surveyOrPlotNumber: 'S.No. 84 / Plot 7B',
@@ -150,7 +150,7 @@ export const INITIAL_LAND_ASSETS: LandAssetRecord[] = [
   },
   {
     id: 'LAND-003',
-    organizationId: 'ORG-JG-001',
+    organizationId: 'ORG-BP-001',
     name: 'Baner-Balewadi Business Parcel',
     location: 'Baner High Street Link, Baner, Pune',
     surveyOrPlotNumber: 'S.No. 219 / Plot 11',
@@ -160,7 +160,7 @@ export const INITIAL_LAND_ASSETS: LandAssetRecord[] = [
   },
   {
     id: 'LAND-004',
-    organizationId: 'ORG-JG-001',
+    organizationId: 'ORG-BP-001',
     name: 'Hinjawadi Phase 3 Future Reserve',
     location: 'Maan-Mahalunge Corridor, Pune',
     surveyOrPlotNumber: 'Gat No. 312 / Plot 4',
@@ -170,7 +170,7 @@ export const INITIAL_LAND_ASSETS: LandAssetRecord[] = [
   },
   {
     id: 'LAND-005',
-    organizationId: 'ORG-JG-001',
+    organizationId: 'ORG-BP-001',
     name: 'Kharadi Riverside Open Plot',
     location: 'Grant Road Extension, Kharadi, Pune',
     surveyOrPlotNumber: 'S.No. 57 / Plot 22C',
@@ -183,8 +183,8 @@ export const INITIAL_LAND_ASSETS: LandAssetRecord[] = [
 export const INITIAL_PROPERTIES: PropertyRecord[] = [
   {
     id: 'PROP-001',
-    organizationId: 'ORG-JG-001',
-    name: 'Jasuja Crest',
+    organizationId: 'ORG-BP-001',
+    name: 'BluePeak Crest',
     type: 'residential',
     address: 'Lane 7, Prabhat Road, Deccan Gymkhana, Pune 411004',
     linkedLandId: 'LAND-001',
@@ -199,8 +199,8 @@ export const INITIAL_PROPERTIES: PropertyRecord[] = [
   },
   {
     id: 'PROP-002',
-    organizationId: 'ORG-JG-001',
-    name: 'Jasuja Plaza',
+    organizationId: 'ORG-BP-001',
+    name: 'BluePeak Plaza',
     type: 'mixed-use',
     address: 'Paud Road, Near MIT Corner, Kothrud, Pune 411038',
     linkedLandId: 'LAND-002',
@@ -215,8 +215,8 @@ export const INITIAL_PROPERTIES: PropertyRecord[] = [
   },
   {
     id: 'PROP-003',
-    organizationId: 'ORG-JG-001',
-    name: 'Jasuja Courtyard',
+    organizationId: 'ORG-BP-001',
+    name: 'BluePeak Courtyard',
     type: 'commercial',
     address: 'Baner-Balewadi High Street Link, Baner, Pune 411045',
     linkedLandId: 'LAND-003',
@@ -238,19 +238,19 @@ export const INITIAL_MANAGER_ASSIGNMENTS: ManagerPropertyAssignment[] = [
 ];
 
 export const INITIAL_FLOORS: FloorRecord[] = [
-  // PROP-001: Jasuja Crest (Residential)
+  // PROP-001: BluePeak Crest (Residential)
   { id: 'FLR-001', propertyId: 'PROP-001', floorNumber: 1, floorName: 'Floor 1', floorSizeSqFt: 9800 },
   { id: 'FLR-002', propertyId: 'PROP-001', floorNumber: 2, floorName: 'Floor 2', floorSizeSqFt: 9800 },
   { id: 'FLR-003', propertyId: 'PROP-001', floorNumber: 3, floorName: 'Floor 3', floorSizeSqFt: 9800 },
   { id: 'FLR-004', propertyId: 'PROP-001', floorNumber: 4, floorName: 'Floor 4', floorSizeSqFt: 9800 },
 
-  // PROP-002: Jasuja Plaza (Mixed-Use)
+  // PROP-002: BluePeak Plaza (Mixed-Use)
   { id: 'FLR-005', propertyId: 'PROP-002', floorNumber: 0, floorName: 'Ground Floor (Arcade)', floorSizeSqFt: 14200 },
   { id: 'FLR-006', propertyId: 'PROP-002', floorNumber: 1, floorName: 'Floor 1', floorSizeSqFt: 13600 },
   { id: 'FLR-007', propertyId: 'PROP-002', floorNumber: 2, floorName: 'Floor 2', floorSizeSqFt: 13600 },
   { id: 'FLR-008', propertyId: 'PROP-002', floorNumber: 3, floorName: 'Floor 3', floorSizeSqFt: 13600 },
 
-  // PROP-003: Jasuja Courtyard (Commercial)
+  // PROP-003: BluePeak Courtyard (Commercial)
   { id: 'FLR-009', propertyId: 'PROP-003', floorNumber: 0, floorName: 'Ground Retail Deck', floorSizeSqFt: 11200 },
   { id: 'FLR-010', propertyId: 'PROP-003', floorNumber: 1, floorName: 'First Commercial Level', floorSizeSqFt: 11200 },
   { id: 'FLR-011', propertyId: 'PROP-003', floorNumber: 2, floorName: 'Second Commercial Level', floorSizeSqFt: 10800 },
@@ -511,7 +511,7 @@ export const INITIAL_SERVICES: PropertyServicesDataset = {
       startDate: '2026-01-01',
       endDate: '2026-12-31',
       status: 'Active',
-      agreementPdfName: 'Jasuja_Crest_Flat101_LeaveLicense_2026.pdf',
+      agreementPdfName: 'BluePeak_Crest_Flat101_LeaveLicense_2026.pdf',
       agreementPdfSizeKb: 248,
     },
     {
@@ -524,7 +524,7 @@ export const INITIAL_SERVICES: PropertyServicesDataset = {
       startDate: '2025-12-01',
       endDate: '2026-12-20',
       status: 'Expiring Soon',
-      agreementPdfName: 'Jasuja_Crest_Flat201_Agreement_2025.pdf',
+      agreementPdfName: 'BluePeak_Crest_Flat201_Agreement_2025.pdf',
       agreementPdfSizeKb: 264,
     },
     {
@@ -537,7 +537,7 @@ export const INITIAL_SERVICES: PropertyServicesDataset = {
       startDate: '2025-07-01',
       endDate: '2027-06-30',
       status: 'Active',
-      agreementPdfName: 'Jasuja_Plaza_ShopG01_CommercialLease.pdf',
+      agreementPdfName: 'BluePeak_Plaza_ShopG01_CommercialLease.pdf',
       agreementPdfSizeKb: 312,
     },
     {
@@ -550,7 +550,7 @@ export const INITIAL_SERVICES: PropertyServicesDataset = {
       startDate: '2026-03-01',
       endDate: '2027-02-28',
       status: 'Active',
-      agreementPdfName: 'Jasuja_Plaza_Flat101_Agreement_2026.pdf',
+      agreementPdfName: 'BluePeak_Plaza_Flat101_Agreement_2026.pdf',
       agreementPdfSizeKb: 230,
     },
     {
@@ -563,7 +563,7 @@ export const INITIAL_SERVICES: PropertyServicesDataset = {
       startDate: '2025-09-01',
       endDate: '2028-08-31',
       status: 'Active',
-      agreementPdfName: 'Jasuja_Courtyard_ShopC01_CommercialLease.pdf',
+      agreementPdfName: 'BluePeak_Courtyard_ShopC01_CommercialLease.pdf',
       agreementPdfSizeKb: 342,
     },
     {
@@ -576,7 +576,7 @@ export const INITIAL_SERVICES: PropertyServicesDataset = {
       startDate: '2026-04-01',
       endDate: '2029-03-31',
       status: 'Active',
-      agreementPdfName: 'Jasuja_Courtyard_ShopC101_LeaseDeed.pdf',
+      agreementPdfName: 'BluePeak_Courtyard_ShopC101_LeaseDeed.pdf',
       agreementPdfSizeKb: 368,
     },
   ],
@@ -872,7 +872,7 @@ export const INITIAL_SERVICES: PropertyServicesDataset = {
       vehicleNumber: 'MH-12-TR-4821',
       visitorBayCode: 'VP-01',
       checkInTime: '2026-12-04 10:15 AM',
-      allocatedBy: 'Sujit Kumbhar (Manager)',
+      allocatedBy: 'Prashant Kulkarni (Manager)',
       status: 'Parked',
     },
     {
@@ -883,7 +883,7 @@ export const INITIAL_SERVICES: PropertyServicesDataset = {
       vehicleNumber: 'MH-14-GL-2290',
       visitorBayCode: 'VP-03',
       checkInTime: '2026-12-04 09:40 AM',
-      allocatedBy: 'Sujit Kumbhar (Manager)',
+      allocatedBy: 'Prashant Kulkarni (Manager)',
       status: 'Parked',
     },
     {
@@ -894,7 +894,7 @@ export const INITIAL_SERVICES: PropertyServicesDataset = {
       vehicleNumber: 'MH-12-PQ-7712',
       visitorBayCode: 'VP-02',
       checkInTime: '2026-12-03 05:20 PM',
-      allocatedBy: 'Sujit Kumbhar (Manager)',
+      allocatedBy: 'Prashant Kulkarni (Manager)',
       status: 'Exited',
     },
     {
@@ -905,7 +905,7 @@ export const INITIAL_SERVICES: PropertyServicesDataset = {
       vehicleNumber: 'MH-12-NX-9014',
       visitorBayCode: 'VP-01',
       checkInTime: '2026-12-04 11:05 AM',
-      allocatedBy: 'Kunal Pawar (Manager)',
+      allocatedBy: 'Rohan Shinde (Manager)',
       status: 'Parked',
     },
   ],
@@ -1090,7 +1090,7 @@ export const INITIAL_SERVICES: PropertyServicesDataset = {
       paymentMode: 'UPI',
       transactionId: 'UPI433918472610',
       paymentDate: '2026-12-05',
-      notes: 'Paid via Google Pay UPI to Jasuja Group utility account.',
+      notes: 'Paid via Google Pay UPI to BluePeak Realty utility account.',
       proofImageName: 'gpay_elc_flat201_dec2026.png',
       proofImageUrl: buildSampleReceiptImageUrl({
         payerName: 'M. Patwardhan (Flat 201)',
@@ -1129,7 +1129,7 @@ export const INITIAL_SERVICES: PropertyServicesDataset = {
       }),
       status: 'Approved',
       submittedAt: '2026-11-18 05:40 PM',
-      reviewedBy: 'Sujit Kumbhar (Manager)',
+      reviewedBy: 'Prashant Kulkarni (Manager)',
       reviewedAt: '2026-11-19',
     },
   ],
@@ -1153,13 +1153,13 @@ export const INITIAL_SERVICES: PropertyServicesDataset = {
           senderUserId: 'USR-OCC-001',
           senderName: 'A. Gokhale Family',
           senderRole: 'tenant',
-          body: 'Hello Sujit ji, our Dec 2026 electricity bill shows 410 kWh (₹4,920). Could you confirm if the meter reading was captured on the 1st of December and whether we can transfer via UPI today?',
+          body: 'Hello Prashant ji, our Dec 2026 electricity bill shows 410 kWh (₹4,920). Could you confirm if the meter reading was captured on the 1st of December and whether we can transfer via UPI today?',
           sentAt: '2026-12-04 09:30 AM',
         },
         {
           id: 'MSG-002',
           senderUserId: 'USR-MGR-001',
-          senderName: 'Sujit Kumbhar',
+          senderName: 'Prashant Kulkarni',
           senderRole: 'manager',
           body: 'Good morning Gokhale ji. Yes, the MSEDCL sub-meter reading for Flat 101 was recorded on 01 Dec at 10:00 AM (previous: 12,180 kWh, current: 12,590 kWh = 410 kWh at ₹12/unit). You can pay via UPI and upload the screenshot with UTR directly from your dashboard.',
           sentAt: '2026-12-04 11:15 AM',
@@ -1233,13 +1233,13 @@ export const INITIAL_SERVICES: PropertyServicesDataset = {
           senderUserId: 'USR-OCC-004',
           senderName: 'Kaveri Opticals & Studio',
           senderRole: 'tenant',
-          body: 'Hi Kunal, the exterior retail fascia lights near Shop C-01 turn off at 9:30 PM while our clinic remains open until 10:00 PM. Could the timer be extended by 30 minutes?',
+          body: 'Hi Rohan, the exterior retail fascia lights near Shop C-01 turn off at 9:30 PM while our clinic remains open until 10:00 PM. Could the timer be extended by 30 minutes?',
           sentAt: '2026-12-01 04:20 PM',
         },
         {
           id: 'MSG-006',
           senderUserId: 'USR-MGR-002',
-          senderName: 'Kunal Pawar',
+          senderName: 'Rohan Shinde',
           senderRole: 'manager',
           body: 'Done! Our facility electrician updated the common arcade signage relay to stay illuminated until 10:15 PM daily. Please let us know if you notice any flicker tonight.',
           sentAt: '2026-12-02 10:05 AM',

@@ -1,6 +1,15 @@
 import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import type { NotificationRecord, PendingUserRecord, PortfolioResponse } from '../services/backendApi';
-import { createServiceRecord, createTicket, refreshPortfolio, replyToTicket, reviewPayment, setTicketStatus, submitPayment } from '../services/backendApi';
+import {
+  createServiceRecord,
+  createTicket,
+  refreshPortfolio,
+  replyToTicket,
+  resolveUploadedDocumentUrl,
+  reviewPayment,
+  setTicketStatus,
+  submitPayment,
+} from '../services/backendApi';
 import {
   BUILDER_SUPER_ADMIN_USER,
   INITIAL_FLOORS,
@@ -302,23 +311,30 @@ function defaultStyleForType(type: PropertyType): BuildingStyle {
 }
 
 export function JasujaStoreProvider({ children }: { children: React.ReactNode }) {
-  const [properties, setProperties] = useState<PropertyRecord[]>([]);
-  const [landAssets, setLandAssets] = useState<LandAssetRecord[]>([]);
-  const [floors, setFloors] = useState<FloorRecord[]>([]);
-  const [subProperties, setSubProperties] = useState<SubPropertyRecord[]>([]);
-  const [parkingSlots, setParkingSlots] = useState<ParkingSlotRecord[]>([]);
-  const [propertyManagers, setPropertyManagers] = useState<PropertyManagerRecord[]>([]);
-  const [managerAssignments, setManagerAssignments] = useState<ManagerPropertyAssignment[]>([]);
-  const [occupants, setOccupants] = useState<OccupantRecord[]>([]);
+  const [properties, setProperties] = useState<PropertyRecord[]>(() => [...INITIAL_PROPERTIES]);
+  const [landAssets, setLandAssets] = useState<LandAssetRecord[]>(() => [...INITIAL_LAND_ASSETS]);
+  const [floors, setFloors] = useState<FloorRecord[]>(() => [...INITIAL_FLOORS]);
+  const [subProperties, setSubProperties] = useState<SubPropertyRecord[]>(() => [...INITIAL_SUB_PROPERTIES]);
+  const [parkingSlots, setParkingSlots] = useState<ParkingSlotRecord[]>(() => [...INITIAL_PARKING_SLOTS]);
+  const [propertyManagers, setPropertyManagers] = useState<PropertyManagerRecord[]>(() => [...INITIAL_PROPERTY_MANAGERS]);
+  const [managerAssignments, setManagerAssignments] = useState<ManagerPropertyAssignment[]>(() => [...INITIAL_MANAGER_ASSIGNMENTS]);
+  const [occupants, setOccupants] = useState<OccupantRecord[]>(() => [...INITIAL_OCCUPANTS]);
   const [pendingUsers, setPendingUsers] = useState<PendingUserRecord[]>([]);
   const [notifications, setNotifications] = useState<NotificationRecord[]>([]);
   const [salesEmployees, setSalesEmployees] = useState<SalesEmployeeRecord[]>([]);
   const [paymentSettings, setPaymentSettings] = useState<PaymentSettings>(DEFAULT_PAYMENT_SETTINGS);
-  const [services, setServices] = useState<PropertyServicesDataset>({
-    rentAgreements: [], incomeRecords: [], cleaningRecords: [], securityRecords: [],
-    propertyTaxRecords: [], visitorParkingRecords: [], electricityRecords: [],
-    serviceRequests: [], paymentProofs: [], supportTickets: [],
-  });
+  const [services, setServices] = useState<PropertyServicesDataset>(() => ({
+    rentAgreements: [...INITIAL_SERVICES.rentAgreements],
+    incomeRecords: [...INITIAL_SERVICES.incomeRecords],
+    cleaningRecords: [...INITIAL_SERVICES.cleaningRecords],
+    securityRecords: [...INITIAL_SERVICES.securityRecords],
+    propertyTaxRecords: [...INITIAL_SERVICES.propertyTaxRecords],
+    visitorParkingRecords: [...INITIAL_SERVICES.visitorParkingRecords],
+    electricityRecords: [...INITIAL_SERVICES.electricityRecords],
+    serviceRequests: [...INITIAL_SERVICES.serviceRequests],
+    paymentProofs: [...INITIAL_SERVICES.paymentProofs],
+    supportTickets: [...INITIAL_SERVICES.supportTickets],
+  }));
 
   const hydratePortfolio = useCallback((portfolio: PortfolioResponse) => {
     const floorCount = new Map<string, number>();
@@ -551,24 +567,46 @@ export function JasujaStoreProvider({ children }: { children: React.ReactNode })
     nextServices.paymentProofs = portfolio.payments.map((row) => {
       const submitterId = String(row.submittedByUserId);
       const submitter = userLookup.get(submitterId);
+      const proofUrl =
+        (typeof row.proofImageUrl === 'string' && row.proofImageUrl) ||
+        resolveUploadedDocumentUrl(row.proofDocumentId ? String(row.proofDocumentId) : null);
       return {
         id: String(row.id),
         propertyId: String(row.propertyId),
         subPropertyId: row.unitId ? String(row.unitId) : null,
         submittedByUserId: submitterId,
-        submittedByName: submitter?.name ?? 'Occupant',
-        occupantType: submitter?.occupantType ?? 'tenant',
+        submittedByName:
+          typeof row.submittedByName === 'string' && row.submittedByName
+            ? row.submittedByName
+            : (submitter?.name ?? 'Occupant'),
+        occupantType:
+          row.occupantType === 'shopkeeper' || row.occupantType === 'tenant'
+            ? row.occupantType
+            : (submitter?.occupantType ?? 'tenant'),
         billType: String(row.billType) as PaymentBillType,
-        linkedRecordId: '',
-        billLabel: `${String(row.billType)} payment`,
+        linkedRecordId: typeof row.linkedRecordId === 'string' ? row.linkedRecordId : '',
+        billLabel:
+          typeof row.billLabel === 'string' && row.billLabel
+            ? row.billLabel
+            : `${String(row.billType)} payment`,
         amount: Number(row.amountPaise) / 100,
         paymentMode: String(row.paymentMode) as PaymentMode,
         transactionId: String(row.transactionId),
-        paymentDate: String(row.submittedAt).slice(0, 10),
-        proofImageName: row.proofDocumentId ? 'Uploaded receipt' : 'Receipt not attached',
-        proofImageUrl: row.proofDocumentId ? `/api/documents?id=${String(row.proofDocumentId)}` : '',
+        paymentDate:
+          typeof row.paymentDate === 'string' && row.paymentDate
+            ? row.paymentDate
+            : String(row.submittedAt).slice(0, 10),
+        notes: typeof row.notes === 'string' ? row.notes : undefined,
+        proofImageName:
+          typeof row.proofImageName === 'string' && row.proofImageName
+            ? row.proofImageName
+            : proofUrl
+              ? 'Uploaded receipt'
+              : 'Receipt not attached',
+        proofImageUrl: proofUrl,
         status: row.status === 'approved' ? 'Approved' : row.status === 'rejected' ? 'Rejected' : 'Pending Verification',
         submittedAt: String(row.submittedAt),
+        reviewedBy: typeof row.reviewedBy === 'string' ? row.reviewedBy : undefined,
         reviewedAt: row.reviewedAt ? String(row.reviewedAt) : undefined,
         rejectionReason: row.rejectionReason ? String(row.rejectionReason) : undefined,
       };
@@ -616,8 +654,14 @@ export function JasujaStoreProvider({ children }: { children: React.ReactNode })
         propertyId: String(row.propertyId),
         subPropertyId: row.unitId ? String(row.unitId) : '',
         raisedByUserId: raiserId,
-        raisedByName: raiser?.name ?? 'Occupant',
-        occupantType: raiser?.occupantType ?? 'tenant',
+        raisedByName:
+          typeof row.raisedByName === 'string' && row.raisedByName
+            ? row.raisedByName
+            : (raiser?.name ?? 'Occupant'),
+        occupantType:
+          row.occupantType === 'shopkeeper' || row.occupantType === 'tenant'
+            ? row.occupantType
+            : (raiser?.occupantType ?? 'tenant'),
         subject: String(row.subject),
         category: String(row.category) as SupportTicketCategory,
         priority: row.priority === 'urgent' ? 'Urgent' : 'Normal',
@@ -630,11 +674,19 @@ export function JasujaStoreProvider({ children }: { children: React.ReactNode })
             const senderId = String(message.senderUserId);
             const sender = userLookup.get(senderId);
             const fallbackRole: Role = senderId === raiserId ? 'tenant' : 'manager';
+            const explicitRole =
+              typeof message.senderRole === 'string' &&
+              ['builder', 'manager', 'tenant', 'staff'].includes(message.senderRole)
+                ? (message.senderRole as Role)
+                : undefined;
             return {
               id: String(message.id),
               senderUserId: senderId,
-              senderName: sender?.name ?? (senderId === raiserId ? (raiser?.name ?? 'Occupant') : 'Property Manager'),
-              senderRole: sender?.role ?? fallbackRole,
+              senderName:
+                typeof message.senderName === 'string' && message.senderName
+                  ? message.senderName
+                  : (sender?.name ?? (senderId === raiserId ? (raiser?.name ?? 'Occupant') : 'Property Manager')),
+              senderRole: explicitRole ?? sender?.role ?? fallbackRole,
               body: String(message.body),
               sentAt: String(message.createdAt),
             };
@@ -795,7 +847,7 @@ export function JasujaStoreProvider({ children }: { children: React.ReactNode })
       (p) => p.id !== editingId && p.name.trim().toLowerCase() === name.toLowerCase()
     );
     if (dupName) {
-      return `A property named "${name}" is already registered under Jasuja Group.`;
+      return `A property named "${name}" is already registered under BluePeak Realty.`;
     }
     if (input.linkedLandId) {
       const land = landAssets.find((l) => l.id === input.linkedLandId);
@@ -1749,12 +1801,22 @@ export function JasujaStoreProvider({ children }: { children: React.ReactNode })
 
       try {
         await submitPayment({
+          id: record.id,
           propertyId: input.propertyId,
           unitId: input.subPropertyId,
+          submittedByUserId: input.submittedByUserId,
+          submittedByName: input.submittedByName,
+          occupantType: input.occupantType,
           billType: input.billType,
+          linkedRecordId: input.linkedRecordId,
+          billLabel: input.billLabel,
           amountPaise: Math.round(input.amount * 100),
           paymentMode: input.paymentMode,
           transactionId: record.transactionId,
+          paymentDate: input.paymentDate,
+          notes: record.notes,
+          proofImageName: input.proofImageName,
+          proofImageUrl: input.proofImageUrl,
           proofDocumentId: input.proofDocumentId ?? null,
         });
       } catch (error) {
@@ -1860,10 +1922,8 @@ export function JasujaStoreProvider({ children }: { children: React.ReactNode })
         };
       });
 
-      if (/^[0-9a-f-]{36}$/i.test(proofId)) {
-        void reviewPayment(proofId, decision === 'Approved' ? 'approve' : 'reject', rejectionReason)
-          .catch((error) => console.error('payment_review_error', error));
-      }
+      void reviewPayment(proofId, decision === 'Approved' ? 'approve' : 'reject', rejectionReason)
+        .catch((error) => console.error('payment_review_error', error));
 
       return { ok: true, data: updated };
     },
@@ -1917,8 +1977,12 @@ export function JasujaStoreProvider({ children }: { children: React.ReactNode })
       }));
 
       void createTicket({
+        id: record.id,
         propertyId: input.propertyId,
         unitId: input.subPropertyId,
+        raisedByUserId: input.raisedByUserId,
+        raisedByName: input.raisedByName,
+        occupantType: input.occupantType,
         category: input.category,
         subject: record.subject,
         priority: input.priority === 'Urgent' ? 'urgent' : 'normal',
@@ -1967,9 +2031,11 @@ export function JasujaStoreProvider({ children }: { children: React.ReactNode })
         supportTickets: prev.supportTickets.map((t) => (t.id === ticketId ? updated : t)),
       }));
 
-      if (/^[0-9a-f-]{36}$/i.test(ticketId)) {
-        void replyToTicket(ticketId, input.body).catch((error) => console.error('ticket_reply_error', error));
-      }
+      void replyToTicket(ticketId, input.body, {
+        userId: input.senderUserId,
+        name: input.senderName,
+        role: input.senderRole,
+      }).catch((error) => console.error('ticket_reply_error', error));
 
       return { ok: true, data: updated };
     },
@@ -2011,14 +2077,11 @@ export function JasujaStoreProvider({ children }: { children: React.ReactNode })
           t.id === ticketId ? { ...t, status, updatedAt: nowStamp } : t
         ),
       }));
-      if (/^[0-9a-f-]{36}$/i.test(ticketId)) {
-        const apiStatus = status === 'Open' ? 'open' : status === 'Replied' ? 'replied' : status === 'Resolved' ? 'resolved' : 'closed';
-        void setTicketStatus(ticketId, apiStatus)
-          .then(() => refreshPortfolio(hydratePortfolio))
-          .catch((error) => console.error('ticket_status_error', error));
-      }
+      const apiStatus = status === 'Open' ? 'open' : status === 'Replied' ? 'replied' : status === 'Resolved' ? 'resolved' : 'closed';
+      void setTicketStatus(ticketId, apiStatus)
+        .catch((error) => console.error('ticket_status_error', error));
     },
-    [hydratePortfolio]
+    []
   );
 
   const savePaymentSettings = useCallback(
